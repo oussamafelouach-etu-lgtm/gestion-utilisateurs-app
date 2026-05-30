@@ -1,0 +1,268 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{xcolor}
+
+\geometry{
+  top=2.2cm,
+  bottom=2.2cm,
+  left=2.2cm,
+  right=2.2cm
+}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  urlcolor=blue
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.8em}
+\renewcommand{\arraystretch}{1.25}
+
+\begin{document}
+
+\begin{titlepage}
+  \centering
+  \vspace*{2cm}
+  {\Large TP React + Express.js\par}
+  \vspace{1cm}
+  {\Huge\bfseries Rapport du projet\par}
+  \vspace{0.4cm}
+  {\Huge\bfseries Gestion des Utilisateurs\par}
+  \vspace{1.5cm}
+  {\large Application CRUD avec formulaire enrichi\par}
+  \vspace{1cm}
+  {\Large Presente par : Oussama Felouach\par}
+  \vfill
+  {\large Date de generation: 30/05/2026\par}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\section{Presentation du projet}
+
+Ce projet est une application web CRUD permettant de gerer des utilisateurs. L'application permet d'ajouter, afficher, modifier et supprimer des utilisateurs depuis une interface React connectee a une API REST Express.
+
+La version actuelle du formulaire contient plusieurs champs afin de stocker des informations plus completes sur chaque utilisateur:
+
+\begin{itemize}
+  \item Nom complet
+  \item Email
+  \item Telephone
+  \item Role
+  \item Departement
+  \item Poste
+  \item Statut
+\end{itemize}
+
+\section{Objectifs}
+
+\begin{itemize}
+  \item Creer une API REST pour les utilisateurs.
+  \item Afficher la liste des utilisateurs dans une interface web.
+  \item Ajouter un nouvel utilisateur avec plusieurs champs.
+  \item Modifier les informations completes d'un utilisateur existant.
+  \item Supprimer un utilisateur.
+  \item Valider les champs obligatoires, l'email, le telephone et les emails dupliques.
+  \item Verifier le fonctionnement du projet avec des captures d'ecran.
+\end{itemize}
+
+\section{Technologies utilisees}
+
+\begin{center}
+\begin{tabular}{|p{4cm}|p{9cm}|}
+\hline
+\textbf{Partie} & \textbf{Technologie} \\
+\hline
+Frontend & React, Vite, Axios \\
+\hline
+Backend & Node.js, Express.js \\
+\hline
+Communication & API REST JSON \\
+\hline
+Style & CSS \\
+\hline
+Stockage & Tableau JavaScript en memoire \\
+\hline
+\end{tabular}
+\end{center}
+
+\section{Structure du projet}
+
+\begin{verbatim}
+gestion-utilisateurs/
+|-- backend/
+|   |-- server.js
+|   |-- package.json
+|   `-- package-lock.json
+|-- frontend/
+|   |-- src/
+|   |   |-- App.jsx
+|   |   |-- main.jsx
+|   |   `-- index.css
+|   |-- index.html
+|   |-- package.json
+|   `-- package-lock.json
+|-- docs/
+|   |-- rapport-projet.md
+|   |-- rapport-projet.tex
+|   `-- screenshots/
+|       |-- interface-desktop.png
+|       |-- interface-mobile.png
+|       `-- api-utilisateurs.png
+`-- README.md
+\end{verbatim}
+
+\section{Backend}
+
+Le backend est developpe avec Express.js. Il expose les routes suivantes:
+
+\begin{center}
+\begin{tabular}{|p{2.5cm}|p{4.5cm}|p{6cm}|}
+\hline
+\textbf{Methode} & \textbf{Route} & \textbf{Description} \\
+\hline
+GET & \texttt{/utilisateurs} & Recuperer tous les utilisateurs \\
+\hline
+GET & \texttt{/utilisateurs/:id} & Recuperer un utilisateur par ID \\
+\hline
+POST & \texttt{/utilisateurs} & Ajouter un utilisateur \\
+\hline
+PUT & \texttt{/utilisateurs/:id} & Modifier un utilisateur \\
+\hline
+DELETE & \texttt{/utilisateurs/:id} & Supprimer un utilisateur \\
+\hline
+\end{tabular}
+\end{center}
+
+Exemple de donnees envoyees a l'API:
+
+\begin{verbatim}
+{
+  "nom": "Sara Amrani",
+  "email": "sara@example.com",
+  "telephone": "0612345678",
+  "role": "Utilisateur",
+  "departement": "Informatique",
+  "poste": "Developpeuse frontend",
+  "statut": "Actif"
+}
+\end{verbatim}
+
+Le serveur valide:
+
+\begin{itemize}
+  \item Les champs obligatoires.
+  \item Le format de l'adresse email.
+  \item Le format du numero de telephone.
+  \item L'unicite de l'email.
+\end{itemize}
+
+\section{Frontend}
+
+Le frontend est developpe avec React. Il contient:
+
+\begin{itemize}
+  \item Un formulaire complet d'ajout d'utilisateur.
+  \item Un mode modification dans le meme formulaire.
+  \item Des champs texte pour le nom, l'email, le telephone et le poste.
+  \item Des listes de selection pour le role, le departement et le statut.
+  \item Une liste des utilisateurs avec leurs details.
+  \item Des boutons \texttt{Modifier} et \texttt{Supprimer}.
+  \item Un affichage responsive pour desktop et mobile.
+  \item Des messages d'erreur en cas de probleme API ou validation.
+\end{itemize}
+
+\section{Captures d'ecran}
+
+\subsection{Interface desktop}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{screenshots/interface-desktop.png}
+  \caption{Interface desktop de l'application}
+\end{figure}
+
+\subsection{Interface mobile}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.55\textwidth]{screenshots/interface-mobile.png}
+  \caption{Interface mobile de l'application}
+\end{figure}
+
+\subsection{Reponse API des utilisateurs}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{screenshots/api-utilisateurs.png}
+  \caption{Reponse JSON de l'API utilisateurs}
+\end{figure}
+
+\section{Execution du projet}
+
+\subsection{Backend}
+
+\begin{verbatim}
+cd backend
+npm install
+npm start
+\end{verbatim}
+
+URL par defaut:
+
+\begin{verbatim}
+http://localhost:5000
+\end{verbatim}
+
+Sous PowerShell, vous pouvez changer le port:
+
+\begin{verbatim}
+$env:PORT=5001; npm start
+\end{verbatim}
+
+\subsection{Frontend}
+
+\begin{verbatim}
+cd frontend
+npm install
+npm run dev
+\end{verbatim}
+
+URL par defaut:
+
+\begin{verbatim}
+http://localhost:5173
+\end{verbatim}
+
+Si le backend utilise un autre port:
+
+\begin{verbatim}
+$env:VITE_API_URL="http://localhost:5001"; npm run dev
+\end{verbatim}
+
+\section{Verification}
+
+Les verifications effectuees:
+
+\begin{itemize}
+  \item Verification syntaxique du backend avec \texttt{node --check server.js}.
+  \item Build frontend avec \texttt{npm run build}.
+  \item Test des routes CRUD de l'API.
+  \item Capture de l'interface desktop.
+  \item Capture de l'interface mobile.
+  \item Capture de la reponse JSON de l'API.
+\end{itemize}
+
+\section{Conclusion}
+
+Le projet est maintenant une application complete de gestion des utilisateurs avec un formulaire enrichi. Le CRUD est fonctionnel cote backend et cote frontend. L'interface permet de manipuler toutes les informations principales d'un utilisateur, et l'API expose toutes les routes necessaires pour une gestion REST simple.
+
+\end{document}
